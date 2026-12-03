@@ -30,7 +30,7 @@ export default async function PlanPage() {
         <p>
           Your check-in goes to <strong>{plan.checkInEmail}</strong> every {plan.checkInDay}.
         </p>
-        <Link className="btn" href="/analytics">
+        <Link className="btn" href="/hub/analytics">
           See how you&rsquo;re pacing
         </Link>
       </section>

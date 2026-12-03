@@ -1,9 +1,16 @@
 import { cookies } from 'next/headers'
 
-// Stand-in for real sign-in. Everyone is signed in as the Hollow Oak Yoga owner.
-export async function getSession() {
+// Stand-in for real sign-in. There's one demo account: Maya Ellison,
+// who owns Hollow Oak Yoga, a yoga studio in Bristol.
+export const SESSION_COOKIE = 'calico-session'
+
+export type Session = {
+  name: string
+  business: string
+}
+
+export async function getSession(): Promise<Session | null> {
   const cookieStore = await cookies()
-  return {
-    business: cookieStore.get('calico-business')?.value ?? 'Hollow Oak Yoga',
-  }
+  if (cookieStore.get(SESSION_COOKIE)?.value !== 'demo') return null
+  return { name: 'Maya Ellison', business: 'Hollow Oak Yoga' }
 }

@@ -1,6 +1,9 @@
 # Calico Growth Hub
 
-The customer-facing site for **Calico**, our growth planning software for local businesses. Business owners use the Growth Hub to read the Growth Playbook, browse customer stories, follow their 12-week plan and check how they're pacing every Monday.
+Two things live in this repo:
+
+- **The Calico website**: the public marketing site and the Growth Playbook.
+- **The Calico Growth Hub**: the app Calico customers log into to follow their 12-week plan, check how they're pacing every Monday and read stories from businesses like theirs.
 
 It's built with Next.js (App Router) and TypeScript.
 
@@ -31,24 +34,26 @@ The site runs at http://localhost:3000.
 | Home, Features, Pricing, About | `/`, `/features`, `/pricing`, `/about` |
 | Contact | `/contact` |
 | Growth Playbook | `/playbook` and `/playbook/[slug]` (200 guides) |
-| Customer stories | `/stories` |
-| My plan | `/plan` |
-| Growth Analytics | `/analytics` |
+| Log in | `/login` |
+| Growth Hub: My plan | `/hub/plan` |
+| Growth Hub: Growth Analytics | `/hub/analytics` |
+| Growth Hub: Customer stories | `/hub/stories` |
 
-The logged-in screens don't have a real sign-in. Everyone is signed in as the owner of Hollow Oak Yoga.
+The Growth Hub has no real sign-in. Click **Log in** in the header, then **Enter the demo account**. You'll be logged in as Maya Ellison, owner of Hollow Oak Yoga, a yoga studio in Bristol. Visiting a `/hub` page while logged out takes you to the login page.
 
 ## How it fits together
 
 ```
 app/                 Routes (App Router)
-  (marketing)/       Features, pricing, about, contact and customer stories
-  (app)/             The logged-in area: My plan and Growth Analytics
+  (marketing)/       Features, pricing, about, contact and log in
   playbook/          The Growth Playbook
-  actions/           Server Actions (the contact form)
+  hub/               The Growth Hub: My plan, Growth Analytics and customer stories
+  actions/           Server Actions (the contact form and the demo login)
   api/content/       Content for the marketing pages
 components/          Shared components, grouped by area
 lib/calico-api.ts    The Calico API client. Every read goes through here
 lib/types.ts         The shapes of the data
+lib/session.ts       The demo login
 data/                Seed data the API client loads on start-up
 docs/designs/        Designs from the design team
 scripts/             Helper scripts

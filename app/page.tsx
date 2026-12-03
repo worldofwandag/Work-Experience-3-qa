@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import SiteFooter from '@/components/site/SiteFooter'
 import Spinner from '@/components/ui/Spinner'
-import { NAV_LINKS } from '@/components/site/nav-links'
+import { DEMO_LINK, NAV_LINKS } from '@/components/site/nav-links'
 import type { HomeContent } from '@/lib/types'
 
 export default function HomePage() {
@@ -45,6 +45,11 @@ export default function HomePage() {
                     <Link href={link.href}>{link.label}</Link>
                   </li>
                 ))}
+                <li>
+                  <Link className="btn" href={DEMO_LINK.href}>
+                    {DEMO_LINK.label}
+                  </Link>
+                </li>
               </ul>
             </nav>
             <div className="mobile-menu">
@@ -66,6 +71,11 @@ export default function HomePage() {
                       </Link>
                     </li>
                   ))}
+                  <li>
+                    <Link className="btn" href={DEMO_LINK.href} onClick={() => setMenuOpen(false)}>
+                      {DEMO_LINK.label}
+                    </Link>
+                  </li>
                 </ul>
               )}
             </div>
