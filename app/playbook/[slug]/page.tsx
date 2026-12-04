@@ -1,23 +1,40 @@
-import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { getGuide, getGuides } from '@/lib/calico-api'
-import { GOAL_LABELS, formatDate } from '@/lib/labels'
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getGuide, getGuides } from "@/lib/calico-api";
+import { GOAL_LABELS, formatDate } from "@/lib/labels";
+import type { Metadata } from "next";
 
 type Props = {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const guide = await getGuide(slug);
+
+  if (!guide) {
+    notFound();
+  }
+  return {
+    title: guide.title,
+    description: guide.summary,
+    alternates: {
+      canonical: `/playbook/${guide.slug}`,
+    },
+  };
 }
 
 export async function generateStaticParams() {
-  const guides = await getGuides()
-  return guides.map((guide) => ({ slug: guide.slug }))
+  const guides = await getGuides();
+  return guides.map((guide) => ({ slug: guide.slug }));
 }
 
 export default async function GuidePage({ params }: Props) {
-  const { slug } = await params
-  const guide = await getGuide(slug)
+  const { slug } = await params;
+  const guide = await getGuide(slug);
 
   if (!guide) {
-    notFound()
+    notFound();
   }
 
   return (
@@ -29,7 +46,8 @@ export default async function GuidePage({ params }: Props) {
       <h1>{guide.title}</h1>
       <p className="lead">{guide.summary}</p>
       <p className="guide__meta">
-        {guide.readMinutes} min read &middot; Published {formatDate(guide.publishedAt)}
+        {guide.readMinutes} min read &middot; Published{" "}
+        {formatDate(guide.publishedAt)}
       </p>
 
       {guide.body.map((section) => (
@@ -46,5 +64,5 @@ export default async function GuidePage({ params }: Props) {
         </section>
       ))}
     </article>
-  )
+  );
 }
