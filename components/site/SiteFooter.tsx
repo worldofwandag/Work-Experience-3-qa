@@ -17,14 +17,13 @@ export default function SiteFooter() {
             <ul>
               <li><Link href="/features">Features</Link></li>
               <li><Link href="/pricing">Pricing</Link></li>
-              <li><Link href="/plan">My plan</Link></li>
+              <li><Link href="/login">Log in to the Growth Hub</Link></li>
             </ul>
           </div>
           <div>
             <h4>Learn</h4>
             <ul>
               <li><Link href="/playbook">Growth Playbook</Link></li>
-              <li><Link href="/stories">Customer stories</Link></li>
             </ul>
           </div>
           <div>

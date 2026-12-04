@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import MobileMenu from './MobileMenu'
-import { NAV_LINKS } from './nav-links'
+import { DEMO_LINK, NAV_LINKS } from './nav-links'
 
 export default function SiteHeader() {
   return (
@@ -17,6 +17,11 @@ export default function SiteHeader() {
                 <Link href={link.href}>{link.label}</Link>
               </li>
             ))}
+            <li>
+              <Link className="btn" href={DEMO_LINK.href}>
+                {DEMO_LINK.label}
+              </Link>
+            </li>
           </ul>
         </nav>
         <MobileMenu />

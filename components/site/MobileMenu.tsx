@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { NAV_LINKS } from './nav-links'
+import { DEMO_LINK, NAV_LINKS } from './nav-links'
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false)
@@ -27,6 +27,11 @@ export default function MobileMenu() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link className="btn" href={DEMO_LINK.href} onClick={() => setOpen(false)}>
+              {DEMO_LINK.label}
+            </Link>
+          </li>
         </ul>
       )}
     </div>

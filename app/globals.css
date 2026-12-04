@@ -204,6 +204,23 @@ img {
   color: var(--orange-dark);
 }
 
+.site-nav ul {
+  align-items: center;
+}
+
+.site-nav a.btn,
+.home-header .site-nav a.btn {
+  color: var(--white);
+  padding: 10px 20px;
+}
+
+.mobile-menu__panel a.btn {
+  display: inline-block;
+  margin: 8px 20px 4px;
+  padding: 10px 20px;
+  color: var(--white);
+}
+
 .mobile-menu {
   display: none;
   position: relative;
@@ -695,6 +712,10 @@ img {
   flex-direction: column;
 }
 
+.story-card .tag {
+  align-self: flex-start;
+}
+
 .story-card h3 {
   font-size: 1.1rem;
 }
@@ -755,6 +776,74 @@ img {
   margin-top: 32px;
   font-size: 14px;
   color: #b8ada3;
+}
+
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-sidebar__footer {
+  margin-top: auto;
+  padding-top: 32px;
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.app-sidebar__footer a {
+  color: #b8ada3;
+  text-decoration: none;
+}
+
+.app-sidebar__footer a:hover {
+  color: var(--white);
+}
+
+.app-sidebar__logout {
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.login {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.login__card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.login__card h2 {
+  font-size: 1.25rem;
+}
+
+.login__detail {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 800px) {
+  .login {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .app-sidebar__footer {
+    margin-top: 24px;
+  }
 }
 
 .app-main {
