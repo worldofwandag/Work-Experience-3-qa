@@ -1,6 +1,9 @@
-import type { SourcePoint } from '@/lib/types'
+import { getCustomerSources } from '@/lib/calico-api'
 
-export default function SourcesChart({ data }: { data: SourcePoint[] }) {
+// Fetches its own data, so the page can show the summary while this chart loads.
+export default async function SourcesChart() {
+  const data = await getCustomerSources()
+
   const max = Math.max(...data.map((point) => point.customers), 1)
 
   return (
