@@ -1,22 +1,8 @@
-'use client'
-
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import Spinner from '@/components/ui/Spinner'
-import type { PricingContent } from '@/lib/types'
+import { getPricingContent } from '@/lib/calico-api'
 
-export default function PricingPage() {
-  const [content, setContent] = useState<PricingContent | null>(null)
-
-  useEffect(() => {
-    fetch('/api/content/pricing')
-      .then((response) => response.json())
-      .then((data: PricingContent) => setContent(data))
-  }, [])
-
-  if (!content) {
-    return <Spinner />
-  }
+export default async function PricingPage() {
+  const content = await getPricingContent()
 
   return (
     <>

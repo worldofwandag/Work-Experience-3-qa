@@ -1,22 +1,8 @@
-'use client'
-
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import Spinner from '@/components/ui/Spinner'
-import type { FeaturesContent } from '@/lib/types'
+import { getFeaturesContent } from '@/lib/calico-api'
 
-export default function FeaturesPage() {
-  const [content, setContent] = useState<FeaturesContent | null>(null)
-
-  useEffect(() => {
-    fetch('/api/content/features')
-      .then((response) => response.json())
-      .then((data: FeaturesContent) => setContent(data))
-  }, [])
-
-  if (!content) {
-    return <Spinner />
-  }
+export default async function FeaturesPage() {
+  const content = await getFeaturesContent()
 
   return (
     <>
