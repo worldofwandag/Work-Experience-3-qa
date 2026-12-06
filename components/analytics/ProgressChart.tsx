@@ -1,6 +1,9 @@
-import type { PlanWeek } from '@/lib/types'
+import { getPlanProgress } from '@/lib/calico-api'
 
-export default function ProgressChart({ data }: { data: PlanWeek[] }) {
+// Fetches its own data, so the page can show the summary while this chart loads.
+export default async function ProgressChart() {
+  const data = await getPlanProgress()
+
   return (
     <section className="panel">
       <h2>Plan progress</h2>
